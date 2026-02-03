@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if book.id %}mdifier{% else %}ajouter{% endif %} un livre - BookShelf</title>
+</head>
+<body>
+    <h1>BookShelf</h1>
+    <nav>
+        <a href="{{ url_for('dashboard') }}">accueil</a> |
+        <a href="{{ url_for('books_list') }}">livres</a> |
+        <a href="{{ url_for('new_book') }}">ajouter un livre</a> |
+        Utilisateur : {{ session.username }} |
+        <a href="{{ url_for('logout') }}">deconnexion</a>
+    </nav>
+    
+    <hr>
+    
+ <h2>{% if book.id %}Modifier{% else %}Ajouter{% endif %} livre</h2>
+    
+    {% if errors %}
+        <div>
+             <strong>Erreurs :</strong><br>
+            {% for error in errors %}- {{ error }}<br>{% endfor %}
+        </div><br>
+    {% endif %}
+
+    <form method="POST">
+        <p><label>Titre *</label><br>
+        <input type="text" name="title" value="{{ book.title if book else '' }}" required></p>
+        
+        <p><label>Auteur *</label><br>
+        <input type="text" name="author" value="{{ book.author if book else '' }}" required></p>
+        
+        <p><label>Année *</label><br>
+        <input type="number" name="year" value="{{ book.year if book else '' }}" required></p>
+        
+        <p><label>Description</label><br>
+        <textarea name="description" rows="4">{{ book.description if book and book.description else '' }}</textarea></p>
+        
+        <button type="submit">{% if book.id %}Modifier{% else %}Ajouter{% endif %}</button>
+        <a href="{% if book.id %}{{ url_for('book_detail', book_id=book.id) }}{% else %}{{ url_for('books_list') }}{% endif %}">Annuler</a>
+    </form>
+</body>
+</html>

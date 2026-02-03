@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tableau de bord </title>
+</head>
+<body>
+    <header>
+        <h1>BookShelf </h1>
+        <nav>
+            <a href="{{ url_for('dashboard') }}">accueil</a> |
+            <a href="{{ url_for('books_list') }}">livres</a> |
+            <a href="{{ url_for('new_book') }}">ajouter un livre</a> |
+            Utilisateur : {{ username }} |
+            <a href="{{ url_for('logout') }}">deconnexion</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Bienvenue {{ username }}</h2>
+        
+        <p>Nombre total de livres : {{ book_count }}</p>
+        
+        <h3>Actions rapides :</h3>
+        <ul>
+            <li><a href="{{ url_for('books_list') }}">aperçu des livres</a></li>
+            <li><a href="{{ url_for('new_book') }}">ajout dun nv livre</a></li>
+        </ul>
+        
+    </main>
+
+</body>
+</html>

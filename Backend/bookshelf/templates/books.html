@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Livres - BookShelf</title>
+</head>
+<body>
+    <h1>BookShelf - Liste des livres</h1>
+    
+    <p>
+        <a href="/dashboard">accueil</a> | 
+        <a href="/books">livres</a> | 
+        <a href="/books/new">new livre</a> |
+        <a href="/logout">deconnexion</a>
+    </p>
+    
+    <hr>
+    
+    <!-- Recherche simple -->
+    <form method="GET">
+        <input type="text" name="search" placeholder="Recherche...">
+        <button type="submit">Chercher</button>
+    </form>
+    
+    <p><a href="/books/new">ajouter un livre</a></p>
+    
+    {% if books %}
+        <table border="1">
+            <tr>
+                <th>titre</th>
+                <th>auteur</th>
+                <th>année</th>
+                <th>actions</th>
+            </tr>
+            {% for book in books %}
+            <tr>
+                <td><a href="/books/{{ book.id }}">{{ book.title }}</a></td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.year }}</td>
+                <td>
+                    <a href="/books/{{ book.id }}/edit">Modifier</a>
+                    <form method="POST" action="/books/{{ book.id }}/delete" style="display:inline;">
+                        <button type="submit" onclick="return confirm('Supprimer?')">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        
+        {% if total_pages > 1 %}
+            <p>
+                Page {{ page }} sur {{ total_pages }}
+                {% if page > 1 %}
+                    <a href="?page={{ page-1 }}">Précédent</a>
+                {% endif %}
+                {% if page < total_pages %}
+                    <a href="?page={{ page+1 }}">Suivant</a>
+                {% endif %}
+            </p>
+        {% endif %}
+    {% else %}
+        <p>Aucun livre.</p>
+    {% endif %}
+    
+</body>
+</html>
